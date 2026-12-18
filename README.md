@@ -53,10 +53,10 @@ npm start
 
 ---
 
-## Option C: Deploy Free on Vercel + Neon Postgres (\$0/month)
+## Option C: Deploy Free on Vercel Services + Neon Postgres (\$0/month)
 
 1. Push the repository to GitHub (make sure `.env`, `backend/.env`, and `backend/local_dev.db` are NOT committed—they are already in `.gitignore`).
-2. Import the repository in **Vercel** (leave **Root Directory** as `./` so Vercel uses root `vercel.json`, `api/index.py`, and `requirements.txt`).
+2. Import the repository in **Vercel** with **Root Directory** = `./` and **Application Preset** = `Services` (do **not** click "Import single project" on a subfolder—root `vercel.json` deploys both `frontend` and `backend` together onto one domain). Click **Deploy**.
 3. In your Vercel project, go to **Storage** -> **Neon Postgres** -> select the **Free Plan**. Vercel injects `DATABASE_URL` automatically (backend auto-normalizes Neon URLs to `postgresql+asyncpg://...` with `ssl=require`).
 4. Add your Vercel **Environment Variables** (`Settings -> Environment Variables`):
    - `APP_ENV=production`
