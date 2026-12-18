@@ -1,0 +1,260 @@
+<section class="contact-hero">
+  <div class="container" appRevealOnScroll>
+    <span class="eyebrow">Book Consultation</span>
+    <h1 class="section-heading">Let's Plan Your Mumbai Space</h1>
+    <p class="section-lead">
+      Share your room scope, approximate budget, and timeline below. Your enquiry is recorded
+      immediately and routed directly to our design studio at {{ site.email }}.
+    </p>
+  </div>
+</section>
+
+<section class="section section--limestone">
+  <div class="container contact-grid">
+    <!-- Left Column: Studio Card & Map -->
+    <aside class="studio-sidebar" appRevealOnScroll>
+      <div class="studio-card">
+        <div class="studio-brand-row">
+          <img
+            [ngSrc]="site.logo.src"
+            [width]="56"
+            [height]="56"
+            [alt]="site.logo.alt"
+            loading="lazy"
+            class="studio-logo"
+          />
+          <div>
+            <h2>{{ site.companyName }}</h2>
+            <span>{{ site.city }} Interior Architecture Studio</span>
+          </div>
+        </div>
+
+        <ul class="studio-details">
+          <li>
+            <svg lucideMapPin class="ui-icon" aria-hidden="true"></svg>
+            <div>
+              <strong>Studio Address</strong>
+              <span>{{ site.studioAddress.line1 }}</span>
+              <span>{{ site.studioAddress.line2 }}</span>
+              <small>{{ site.studioAddress.landmark }}</small>
+            </div>
+          </li>
+
+          <li>
+            <svg lucidePhone class="ui-icon" aria-hidden="true"></svg>
+            <div>
+              <strong>Phone &amp; WhatsApp</strong>
+              <a [href]="'tel:+' + site.whatsappDigits">{{ site.whatsappDisplay }}</a>
+            </div>
+          </li>
+
+          <li>
+            <svg lucideMail class="ui-icon" aria-hidden="true"></svg>
+            <div>
+              <strong>Studio Email</strong>
+              <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+            </div>
+          </li>
+
+          <li>
+            <svg lucideClock class="ui-icon" aria-hidden="true"></svg>
+            <div>
+              <strong>Business Hours</strong>
+              @for (item of site.businessHours; track item.days) {
+                <span>{{ item.days }}: {{ item.hours }}</span>
+              }
+            </div>
+          </li>
+        </ul>
+
+        <button type="button" class="btn btn--whatsapp studio-wa-btn" (click)="openWhatsAppChat()">
+          <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+          <span>Quick WhatsApp Estimate</span>
+        </button>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          [src]="safeMapUrl"
+          title="Apna designer Mumbai studio location map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="map-frame"
+        ></iframe>
+        <a
+          [href]="site.studioAddress.mapDirectionsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-link"
+        >
+          <span>Open Studio Pin in Google Maps</span>
+          <svg lucideExternalLink class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Column: Signal Form -->
+    <div class="form-card" appRevealOnScroll>
+      @if (submitStatus() === 'success' && submitResponse(); as res) {
+        <div
+          class="state-panel state-panel--success"
+          role="status"
+          animate.enter="anim-fade-up-in"
+        >
+          <div class="state-icon">
+            <svg lucideCheckCircle2 class="ui-icon" aria-hidden="true"></svg>
+          </div>
+          <h2>Enquiry Received</h2>
+          <p>{{ res.message }}</p>
+          <div class="ref-box">
+            <span>Reference ID: <strong>{{ res.id }}</strong></span>
+            <span>Email Status: <strong>{{ res.email_status }}</strong></span>
+          </div>
+          <div class="state-actions">
+            <button type="button" class="btn btn--primary" (click)="resetForAnotherEnquiry()">
+              Send Another Enquiry
+            </button>
+            <button type="button" class="btn btn--whatsapp" (click)="openWhatsAppChat()">
+              <fa-icon [icon]="faWhatsapp" class="ui-icon" />
+              <span>Continue on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="form-head">
+          <h2>Request a Consultation</h2>
+          <p>Fields marked * are required. We respond within 24 business hours.</p>
+        </div>
+
+        @if (submitStatus() === 'error' && errorMessage()) {
+          <div class="alert-error" role="alert" animate.enter="anim-fade-up-in">
+            <svg lucideAlertCircle class="ui-icon" aria-hidden="true"></svg>
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <form (submit)="onSubmit($event)" class="enquiry-form" novalidate>
+          <!-- Anti-spam honeypot field -->
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="website-trap">Website</label>
+            <input
+              id="website-trap"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              [formField]="contactForm.website"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="contact-name">Full Name *</label>
+              <input
+                id="contact-name"
+                type="text"
+                placeholder="e.g., Rohan Mehta"
+                [formField]="contactForm.name"
+                [class.is-invalid]="contactForm.name().invalid() && contactForm.name().touched()"
+              />
+              @if (contactForm.name().invalid() && contactForm.name().touched()) {
+                <div class="field-errors">
+                  @for (err of contactForm.name().errors(); track err.kind) {
+                    <span>{{ err.message }}</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="contact-email">Email Address *</label>
+              <input
+                id="contact-email"
+                type="email"
+                placeholder="you@example.com"
+                [formField]="contactForm.email"
+                [class.is-invalid]="contactForm.email().invalid() && contactForm.email().touched()"
+              />
+              @if (contactForm.email().invalid() && contactForm.email().touched()) {
+                <div class="field-errors">
+                  @for (err of contactForm.email().errors(); track err.kind) {
+                    <span>{{ err.message }}</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="contact-phone">Phone / WhatsApp *</label>
+              <input
+                id="contact-phone"
+                type="tel"
+                placeholder="+91 98200 12345"
+                [formField]="contactForm.phone"
+                [class.is-invalid]="contactForm.phone().invalid() && contactForm.phone().touched()"
+              />
+              @if (contactForm.phone().invalid() && contactForm.phone().touched()) {
+                <div class="field-errors">
+                  @for (err of contactForm.phone().errors(); track err.kind) {
+                    <span>{{ err.message }}</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="contact-service">Service Needed *</label>
+              <select id="contact-service" [formField]="contactForm.service">
+                @for (option of site.serviceOptions; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="contact-budget">Estimated Budget *</label>
+            <select id="contact-budget" [formField]="contactForm.budget">
+              @for (option of site.budgetOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="contact-message">Project Details *</label>
+            <textarea
+              id="contact-message"
+              rows="5"
+              placeholder="Share your Mumbai location, property type (e.g. 3 BHK), and possession or renovation timeline..."
+              [formField]="contactForm.message"
+              [class.is-invalid]="contactForm.message().invalid() && contactForm.message().touched()"
+            ></textarea>
+            @if (contactForm.message().invalid() && contactForm.message().touched()) {
+              <div class="field-errors">
+                @for (err of contactForm.message().errors(); track err.kind) {
+                  <span>{{ err.message }}</span>
+                }
+              </div>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary submit-btn"
+            [disabled]="submitStatus() === 'submitting'"
+          >
+            @if (submitStatus() === 'submitting') {
+              <svg lucideLoaderCircle class="ui-icon spin" aria-hidden="true"></svg>
+              <span>Submitting Enquiry...</span>
+            } @else {
+              <svg lucideSend class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+              <span>Send Enquiry</span>
+            }
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

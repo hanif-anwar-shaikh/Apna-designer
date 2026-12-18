@@ -1,0 +1,258 @@
+.contact-hero {
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 5vw, 4.25rem));
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.contact-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.studio-sidebar {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.studio-card,
+.map-card,
+.form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+}
+
+.studio-card,
+.form-card {
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+}
+
+.studio-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.15rem;
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
+}
+
+.studio-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.studio-details {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  svg {
+    margin-top: 2px;
+    color: var(--color-sapphire);
+  }
+
+  strong,
+  span,
+  small,
+  a {
+    display: block;
+  }
+
+  span,
+  small {
+    color: var(--color-ink-muted);
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--color-sapphire);
+    overflow-wrap: anywhere;
+  }
+}
+
+.studio-wa-btn,
+.submit-btn {
+  width: 100%;
+}
+
+.map-card {
+  overflow: hidden;
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 230px;
+  border: 0;
+}
+
+.map-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-sapphire);
+  border-top: 1px solid var(--color-border);
+}
+
+.form-head {
+  margin-bottom: 1.4rem;
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+  }
+}
+
+.enquiry-form,
+.form-row-2 {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.72rem 0.92rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-border-strong);
+    background: var(--color-alabaster);
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-cyan);
+      background: #ffffff;
+    }
+
+    &.is-invalid {
+      border-color: var(--color-error);
+    }
+  }
+}
+
+.field-errors {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.alert-error {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.state-panel {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--color-ink-muted);
+  }
+}
+
+.state-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  display: grid;
+  place-items: center;
+}
+
+.ref-box {
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--color-limestone);
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}

@@ -1,0 +1,166 @@
+@if (project(); as item) {
+  <section class="detail-hero">
+    <div class="container">
+      <a routerLink="/portfolio" class="back-link">
+        <svg lucideArrowLeft class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        <span>Back to Portfolio</span>
+      </a>
+
+      <div class="detail-header" appRevealOnScroll>
+        <span class="eyebrow">{{ item.category }} · {{ item.location }}</span>
+        <h1 class="section-heading">{{ item.title }}</h1>
+        <p class="section-lead">{{ item.summary }}</p>
+
+        <div class="spec-strip">
+          <div class="spec-pill">
+            <svg lucideMapPin class="ui-icon" aria-hidden="true"></svg>
+            <span>{{ item.location }}</span>
+          </div>
+          <div class="spec-pill">
+            <svg lucideRuler class="ui-icon" aria-hidden="true"></svg>
+            <span>{{ item.areaSqFt }}</span>
+          </div>
+          <div class="spec-pill">
+            <svg lucideClock class="ui-icon" aria-hidden="true"></svg>
+            <span>{{ item.duration }} Turnkey</span>
+          </div>
+          <div class="spec-pill">
+            <svg lucideLayers class="ui-icon" aria-hidden="true"></svg>
+            <span>{{ item.gallery.length }} Views</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="cover-frame"
+        [attr.aria-label]="'Open full-screen gallery for ' + item.title"
+        (click)="openGalleryAt(0)"
+      >
+        <img
+          [ngSrc]="item.coverImage.src"
+          [width]="item.coverImage.width"
+          [height]="item.coverImage.height"
+          [alt]="item.coverImage.alt"
+          sizes="(max-width: 767px) 100vw, 90vw"
+          loading="lazy"
+          class="cover-img"
+        />
+        <span class="cover-zoom-badge">
+          <svg lucideMaximize2 class="ui-icon" aria-hidden="true"></svg>
+          <span>Inspect Full Gallery</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section section--limestone">
+    <div class="container brief-grid">
+      <article class="brief-card" appRevealOnScroll>
+        <span class="brief-kicker">01 · Spatial Challenge</span>
+        <h2>Brief &amp; Constraints</h2>
+        <p>{{ item.challenge }}</p>
+      </article>
+
+      <article class="brief-card" appRevealOnScroll>
+        <span class="brief-kicker">02 · Design Execution</span>
+        <h2>Architectural Solution</h2>
+        <p>{{ item.solution }}</p>
+      </article>
+
+      <article class="brief-card brief-card--materials" appRevealOnScroll>
+        <span class="brief-kicker">03 · Specification</span>
+        <h2>Materials &amp; Finishes</h2>
+        <ul class="materials-list">
+          @for (mat of item.materials; track mat) {
+            <li>
+              <svg lucideCheck class="ui-icon" aria-hidden="true"></svg>
+              <span>{{ mat }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header" appRevealOnScroll>
+        <div>
+          <span class="eyebrow">Multi-Angle Views</span>
+          <h2 class="section-heading">Project Gallery</h2>
+        </div>
+        <button type="button" class="btn btn--whatsapp" (click)="openSimilarProjectChat(item.category)">
+          <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+          <span>Request Similar Design</span>
+        </button>
+      </div>
+
+      <div class="gallery-grid">
+        @for (img of item.gallery; track img.src; let i = $index) {
+          <button
+            type="button"
+            class="gallery-tile"
+            [attr.aria-label]="'View image ' + (i + 1) + ': ' + img.caption"
+            (click)="openGalleryAt(i)"
+          >
+            <img
+              [ngSrc]="img.src"
+              [width]="img.width"
+              [height]="img.height"
+              [alt]="img.alt"
+              sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
+              loading="lazy"
+              class="gallery-img"
+            />
+            <span class="gallery-caption">{{ img.caption }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--limestone">
+    <div class="container">
+      <div class="section-header" appRevealOnScroll>
+        <div>
+          <span class="eyebrow">Keep Exploring</span>
+          <h2 class="section-heading">More Mumbai Projects</h2>
+        </div>
+        <a routerLink="/portfolio" class="btn btn--secondary">
+          <span>All Case Studies</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+      </div>
+
+      <div class="grid-cards grid-cards--2">
+        @for (rel of relatedProjects(); track rel.slug) {
+          <app-project-card [project]="rel" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-lightbox-modal
+    [images]="item.gallery"
+    [isOpen]="lightboxOpen()"
+    [initialIndex]="lightboxIndex()"
+    (closed)="closeLightbox()"
+  />
+} @else {
+  <section class="section not-found-project">
+    <div class="container">
+      <span class="eyebrow">Case Study Unavailable</span>
+      <h1 class="section-heading">We Could Not Find That Project</h1>
+      <p class="section-lead">
+        The project link may have moved. Browse all 7 Mumbai residential case studies below.
+      </p>
+      <div class="missing-actions">
+        <a routerLink="/portfolio" class="btn btn--primary">
+          <span>Browse Portfolio</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,137 @@
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div appRevealOnScroll>
+      <span class="eyebrow">About {{ site.companyName }}</span>
+      <h1 class="section-heading">Designing Homes Built Around Mumbai Light &amp; Everyday Rituals</h1>
+      <p class="section-lead">
+        Founded in Mumbai, {{ site.companyName }} bridges imaginative 3D design with disciplined
+        on-site execution—transforming compact urban apartments and sea-facing residences into
+        calm, enduring spaces.
+      </p>
+      <div class="hero-cta-row">
+        <a routerLink="/portfolio" class="btn btn--primary">
+          <span>See Completed Spaces</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+        <button type="button" class="btn btn--secondary" (click)="openChat()">
+          <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+          <span>Talk to Our Studio</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="story-media-stack" appRevealOnScroll>
+      <div class="story-main-img-wrap">
+        <img
+          ngSrc="/images/living-emerald-marble-wall.jpeg"
+          width="1280"
+          height="720"
+          alt="Mumbai living room showcasing marble feature wall, bronze mirror glass, and custom timber doors by Apna designer"
+          sizes="(max-width: 959px) 100vw, 48vw"
+          loading="lazy"
+          class="story-img"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section section--limestone">
+  <div class="container story-grid">
+    <div class="story-accent-wrap" appRevealOnScroll>
+      <img
+        #aboutParallaxImg
+        ngSrc="/images/lounge-blush-sofa-glass-showcase.jpeg"
+        width="1280"
+        height="713"
+        alt="Convertible lounge and illuminated glass showcase designed for a Powai Mumbai home"
+        sizes="(max-width: 959px) 100vw, 44vw"
+        loading="lazy"
+        class="story-img"
+      />
+    </div>
+
+    <div class="story-copy" appRevealOnScroll>
+      <span class="eyebrow">Our Story</span>
+      <h2 class="section-heading">Why Homeowners Choose One Integrated Studio</h2>
+      <p>
+        Too many renovation projects lose momentum between a concept designer and uncoordinated
+        local contractors. {{ site.companyName }} was built to close that gap in Mumbai.
+      </p>
+      <p>
+        From Worli high-rises and Juhu family homes to Bandra compact suites, our workflow starts
+        with millimeter-accurate site audits and multi-angle 3D renders. Before a single slab is
+        ordered, our clients compare actual lighting temperatures, cabinet finishes, and storage
+        elevations—then watch our execution team deliver that exact vision on schedule.
+      </p>
+
+      <div class="story-highlights">
+        <div>
+          <svg lucideCompass class="ui-icon" aria-hidden="true"></svg>
+          <div>
+            <strong>Mumbai-Wide Execution</strong>
+            <span>South Mumbai, Bandra, Juhu, Andheri, Powai &amp; Thane</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Studio Leadership</span>
+        <h2 class="section-heading">The Core Disciplines Behind Every Project</h2>
+        <p class="section-lead">
+          Each residential commission is backed by four specialized leads spanning spatial planning,
+          modular engineering, 3D lighting, and daily site supervision.
+        </p>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      @for (member of studioRoles; track member.roleTitle; let i = $index) {
+        <article class="team-card" appRevealOnScroll [revealDelay]="i * 0.06">
+          <div class="team-monogram" aria-hidden="true">{{ member.initials }}</div>
+          <span class="team-exp">{{ member.experience }}</span>
+          <h3>{{ member.roleTitle }}</h3>
+          <p class="team-dept">{{ member.department }}</p>
+          <p class="team-focus">{{ member.focus }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section section--obsidian">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Studio Values</span>
+        <h2 class="section-heading">Four Non-Negotiables in Every Brief</h2>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      @for (pillar of valuePillars; track pillar.title; let i = $index) {
+        <article class="value-card" appRevealOnScroll [revealDelay]="i * 0.06">
+          <span class="value-icon" aria-hidden="true">
+            @switch (pillar.icon) {
+              @case ('shield') { <svg lucideShieldCheck class="ui-icon"></svg> }
+              @case ('sparkles') { <svg lucideSparkles class="ui-icon"></svg> }
+              @case ('ruler') { <svg lucideRuler class="ui-icon"></svg> }
+              @default { <svg lucideClock class="ui-icon"></svg> }
+            }
+          </span>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.summary }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

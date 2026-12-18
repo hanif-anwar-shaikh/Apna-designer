@@ -1,0 +1,184 @@
+@if (chatbotState.isOpen()) {
+  <aside
+    class="wa-window"
+    role="dialog"
+    aria-label="Apna designer WhatsApp Consultation Concierge"
+    animate.enter="anim-chat-in"
+    animate.leave="anim-chat-out"
+  >
+    <header class="wa-header">
+      <div class="wa-header-brand">
+        <span class="wa-avatar" aria-hidden="true">
+          <fa-icon [icon]="faWhatsapp" class="ui-icon" />
+        </span>
+        <div>
+          <strong>{{ config.assistantName }}</strong>
+          <span>{{ config.subtitle }}</span>
+        </div>
+      </div>
+
+      <div class="wa-header-actions">
+        @if (stepIndex() > 0 && submissionState() !== 'saving') {
+          <button
+            type="button"
+            class="wa-icon-ctrl"
+            aria-label="Go back one step"
+            title="Previous step"
+            (click)="goBackOneStep()"
+          >
+            <svg lucideArrowLeft class="ui-icon" aria-hidden="true"></svg>
+          </button>
+        }
+        <button
+          type="button"
+          class="wa-icon-ctrl"
+          aria-label="Restart chat"
+          title="Restart conversation"
+          (click)="restart()"
+        >
+          <svg lucideRotateCcw class="ui-icon" aria-hidden="true"></svg>
+        </button>
+        <button
+          type="button"
+          class="wa-icon-ctrl"
+          aria-label="Close WhatsApp concierge"
+          (click)="chatbotState.close()"
+        >
+          <svg lucideX class="ui-icon" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="wa-progress" aria-hidden="true">
+      <div class="wa-progress-fill" [style.width.%]="progressPercent()"></div>
+    </div>
+
+    <div #chatScrollBody class="wa-messages" aria-live="polite">
+      @for (msg of messages(); track msg.id) {
+        <div
+          class="wa-bubble"
+          [class.wa-bubble--bot]="msg.sender === 'bot'"
+          [class.wa-bubble--user]="msg.sender === 'user'"
+          animate.enter="anim-fade-up-in"
+        >
+          {{ msg.text }}
+        </div>
+      }
+
+      @if (submissionState() === 'saving') {
+        <div class="wa-status-pill" animate.enter="anim-fade-up-in">
+          <svg lucideLoaderCircle class="ui-icon spin" aria-hidden="true"></svg>
+          <span>Saving your brief &amp; preparing WhatsApp...</span>
+        </div>
+      }
+
+      @if (submissionState() === 'saved' && savedWaUrl(); as url) {
+        <div class="wa-result-card wa-result-card--ok" animate.enter="anim-fade-up-in">
+          <div class="wa-result-head">
+            <svg lucideCheckCircle2 class="ui-icon" aria-hidden="true"></svg>
+            <strong>Brief Saved</strong>
+          </div>
+          <p class="wa-summary-line">
+            {{ answers().service }} · {{ answers().propertyType }} · {{ answers().budget }}
+          </p>
+          <a
+            class="btn btn--whatsapp wa-launch-btn"
+            [href]="url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+            <span>Open Prefilled WhatsApp</span>
+          </a>
+        </div>
+      }
+
+      @if (submissionState() === 'error') {
+        <div class="wa-result-card wa-result-card--err" role="alert" animate.enter="anim-fade-up-in">
+          <div class="wa-result-head">
+            <svg lucideAlertCircle class="ui-icon" aria-hidden="true"></svg>
+            <strong>Sync Delayed</strong>
+          </div>
+          <p class="wa-summary-line">{{ apiError() }}</p>
+          <div class="wa-err-actions">
+            <button type="button" class="btn btn--secondary wa-retry-btn" (click)="retrySaveLead()">
+              Retry Save
+            </button>
+            @if (savedWaUrl(); as fallbackUrl) {
+              <a
+                class="btn btn--whatsapp wa-launch-btn"
+                [href]="fallbackUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <fa-icon [icon]="faWhatsapp" class="ui-icon" />
+                <span>Open WhatsApp</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (currentStep(); as activeStep) {
+      <div class="wa-composer">
+        <input
+          type="text"
+          class="honeypot-field"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          [value]="answers().website"
+          (input)="onHoneypotInput($event)"
+        />
+        <span class="wa-helper">{{ activeStep.helper }}</span>
+
+        @if (activeStep.inputType === 'quick-reply' && activeStep.options) {
+          <div class="wa-chips">
+            @for (option of activeStep.options; track $index) {
+              <button
+                type="button"
+                class="wa-chip"
+                (click)="selectQuickReply(option)"
+              >
+                {{ option }}
+              </button>
+            }
+          </div>
+        } @else {
+          <form class="wa-input-row" (submit)="submitTextStep($event)" novalidate>
+            <input
+              [type]="activeStep.inputType"
+              [placeholder]="activeStep.placeholder ?? ''"
+              [value]="textDraft()"
+              (input)="onDraftInput($event)"
+              [attr.aria-label]="activeStep.prompt"
+              class="wa-input"
+            />
+            <button type="submit" class="wa-send-btn" aria-label="Send reply">
+              <svg lucideSend class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+            </button>
+          </form>
+
+          @if (inputError()) {
+            <span class="wa-input-error" role="alert">{{ inputError() }}</span>
+          }
+        }
+      </div>
+    }
+  </aside>
+}
+
+<button
+  type="button"
+  class="wa-fab"
+  [attr.aria-expanded]="chatbotState.isOpen()"
+  aria-label="Open Apna designer WhatsApp concierge"
+  (click)="chatbotState.toggle()"
+>
+  @if (chatbotState.isOpen()) {
+    <svg lucideX class="ui-icon" aria-hidden="true"></svg>
+  } @else {
+    <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+  }
+</button>

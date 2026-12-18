@@ -1,0 +1,68 @@
+@if (isOpen() && currentImage(); as active) {
+  <div
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Project image lightbox"
+    animate.enter="anim-backdrop-in"
+    animate.leave="anim-backdrop-out"
+    (click)="close()"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div
+      class="lightbox-dialog"
+      animate.enter="anim-modal-in"
+      animate.leave="anim-modal-out"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="lightbox-top">
+        <span class="lightbox-counter">{{ activeIndex() + 1 }} / {{ images().length }}</span>
+        <button
+          type="button"
+          class="lightbox-close"
+          aria-label="Close lightbox"
+          (click)="close()"
+        >
+          <svg lucideX class="ui-icon" aria-hidden="true"></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        @if (images().length > 1) {
+          <button
+            type="button"
+            class="lightbox-nav lightbox-nav--prev"
+            aria-label="Previous image"
+            (click)="prev()"
+          >
+            <svg lucideChevronLeft class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+          </button>
+        }
+
+        <img
+          [ngSrc]="active.src"
+          [width]="active.width"
+          [height]="active.height"
+          [alt]="active.alt"
+          sizes="92vw"
+          loading="lazy"
+          class="lightbox-img"
+        />
+
+        @if (images().length > 1) {
+          <button
+            type="button"
+            class="lightbox-nav lightbox-nav--next"
+            aria-label="Next image"
+            (click)="next()"
+          >
+            <svg lucideChevronRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+          </button>
+        }
+      </div>
+
+      <p class="lightbox-caption">{{ active.caption }}</p>
+    </div>
+  </div>
+}

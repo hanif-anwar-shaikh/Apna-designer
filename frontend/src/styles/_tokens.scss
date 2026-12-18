@@ -1,0 +1,76 @@
+// ==========================================================================
+// Apna designer — Design System Tokens
+// Harmonizes the sapphire/cyan brand emblem with warm marble, walnut & brass
+// ==========================================================================
+
+:root {
+  // Typography
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  // Surfaces
+  --color-alabaster: #faf8f5;
+  --color-limestone: #f2efe9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f5f1;
+  --color-obsidian: #0b1324;
+  --color-obsidian-elevated: #121c33;
+
+  // Brand & Accents (from logo + interior materials)
+  --color-sapphire: #0b2c6b;
+  --color-sapphire-dark: #071f4d;
+  --color-cyan: #0284c7;
+  --color-cyan-bright: #0ea5e9;
+  --color-cyan-soft: rgba(14, 165, 233, 0.14);
+  --color-brass: #b88b4a;
+  --color-brass-light: #d4af74;
+  --color-brass-soft: rgba(184, 139, 74, 0.14);
+
+  // Text & Borders
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-ink-subtle: #6b7280;
+  --color-on-dark: #f8fafc;
+  --color-on-dark-muted: #cbd5e1;
+  --color-border: #e4dfd7;
+  --color-border-strong: #cfc8bc;
+
+  // Semantic Status
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #16a34a;
+
+  // Spacing & Layout
+  --container-max: 1280px;
+  --container-gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --section-pad-y: clamp(3.5rem, 6.5vw, 6.5rem);
+  --header-height: 76px;
+
+  // Radii
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  // Elevation
+  --shadow-xs: 0 2px 8px rgba(11, 19, 36, 0.05);
+  --shadow-md: 0 12px 32px rgba(11, 19, 36, 0.08);
+  --shadow-lg: 0 24px 56px rgba(11, 19, 36, 0.14);
+  --shadow-cyan-glow: 0 10px 28px rgba(2, 132, 199, 0.24);
+
+  // Motion
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 520ms;
+
+  // Z-Index Layers
+  --z-header: 40;
+  --z-drawer: 55;
+  --z-chatbot: 60;
+  --z-lightbox: 80;
+}

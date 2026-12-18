@@ -1,0 +1,49 @@
+<article class="project-card">
+  <div class="card-media">
+    <a [routerLink]="['/portfolio', project().slug]" class="media-link">
+      <img
+        [ngSrc]="project().coverImage.src"
+        [width]="project().coverImage.width"
+        [height]="project().coverImage.height"
+        [alt]="project().coverImage.alt"
+        sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
+        loading="lazy"
+        class="card-img"
+      />
+    </a>
+
+    <span class="category-pill">{{ project().category }}</span>
+
+    @if (showQuickView()) {
+      <button
+        type="button"
+        class="quick-view-btn"
+        [attr.aria-label]="'Open gallery lightbox for ' + project().title"
+        (click)="onQuickView($event)"
+      >
+        <svg lucideMaximize2 class="ui-icon ui-icon--lift" aria-hidden="true"></svg>
+      </button>
+    }
+  </div>
+
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="meta-loc">
+        <svg lucideMapPin class="ui-icon" aria-hidden="true"></svg>
+        {{ project().location }}
+      </span>
+      <span class="meta-area">{{ project().areaSqFt }}</span>
+    </div>
+
+    <h3 class="card-title">
+      <a [routerLink]="['/portfolio', project().slug]">{{ project().title }}</a>
+    </h3>
+
+    <p class="card-summary">{{ project().summary }}</p>
+
+    <a [routerLink]="['/portfolio', project().slug]" class="card-cta">
+      <span>View Project Details</span>
+      <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+    </a>
+  </div>
+</article>

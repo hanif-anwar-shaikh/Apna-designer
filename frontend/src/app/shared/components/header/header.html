@@ -1,0 +1,130 @@
+<header
+  class="site-header"
+  [class.site-header--solid]="isSolidHeader()"
+  [class.site-header--overlay]="!isSolidHeader()"
+>
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" aria-label="Apna designer home">
+      <span class="brand-logo-wrap">
+        <img
+          [ngSrc]="site.logo.src"
+          [width]="44"
+          [height]="44"
+          [alt]="site.logo.alt"
+          priority
+          class="brand-logo"
+        />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{{ site.companyName }}</span>
+        <span class="brand-city">{{ site.city }} Interior Studio</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      @for (item of site.navLinks; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          ariaCurrentWhenActive="page"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="whatsapp-icon-btn"
+        aria-label="Open WhatsApp interior consultation"
+        (click)="openConsultationChat()"
+      >
+        <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+      </button>
+
+      <a class="btn btn--primary cta-desktop" routerLink="/contact">
+        <span>Book Consultation</span>
+        <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMobileMenu()"
+      >
+        @if (mobileMenuOpen()) {
+          <svg lucideX class="ui-icon" aria-hidden="true"></svg>
+        } @else {
+          <svg lucideMenu class="ui-icon" aria-hidden="true"></svg>
+        }
+      </button>
+    </div>
+  </div>
+</header>
+
+@if (mobileMenuOpen()) {
+  <div
+    class="drawer-backdrop"
+    animate.enter="anim-backdrop-in"
+    animate.leave="anim-backdrop-out"
+    (click)="closeMobileMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="mobile-nav-drawer"
+    class="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+    animate.enter="anim-drawer-in"
+    animate.leave="anim-drawer-out"
+  >
+    <div class="drawer-head">
+      <span class="drawer-title">Menu</span>
+      <button
+        type="button"
+        class="drawer-close"
+        aria-label="Close menu"
+        (click)="closeMobileMenu()"
+      >
+        <svg lucideX class="ui-icon" aria-hidden="true"></svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile navigation links">
+      @for (item of site.navLinks; track item.path) {
+        <a
+          class="drawer-link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          (click)="closeMobileMenu()"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="drawer-footer">
+      <a class="btn btn--primary drawer-btn" routerLink="/contact" (click)="closeMobileMenu()">
+        <span>Get Free Quote</span>
+        <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+      </a>
+      <button type="button" class="btn btn--whatsapp drawer-btn" (click)="openConsultationChat()">
+        <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+        <span>WhatsApp Concierge</span>
+      </button>
+      <a class="drawer-phone" [href]="'tel:+' + site.whatsappDigits">
+        <svg lucidePhone class="ui-icon" aria-hidden="true"></svg>
+        <span>{{ site.whatsappDisplay }}</span>
+      </a>
+    </div>
+  </aside>
+}

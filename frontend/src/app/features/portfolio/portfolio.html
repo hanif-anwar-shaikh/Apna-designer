@@ -1,0 +1,81 @@
+<section class="portfolio-hero">
+  <div class="container" appRevealOnScroll>
+    <span class="eyebrow">Curated Archive</span>
+    <h1 class="section-heading">Mumbai Interior Design Portfolio</h1>
+    <p class="section-lead">
+      Filter by room discipline, launch the quick lightbox on any card, or open full project
+      case studies to explore material finishes and lighting angles.
+    </p>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          role="tab"
+          class="filter-pill"
+          [class.is-active]="activeCategory() === category"
+          [attr.aria-selected]="activeCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          <span>{{ category }}</span>
+          <span class="filter-count">{{ getCategoryCount(category) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--limestone">
+  <div class="container">
+    <div class="portfolio-status">
+      <span class="status-label">
+        <svg lucideLayers class="ui-icon" aria-hidden="true"></svg>
+        <span>Showing {{ filteredProjects().length }} project(s) in {{ activeCategory() }}</span>
+      </span>
+    </div>
+
+    <div class="grid-cards grid-cards--3">
+      @for (project of filteredProjects(); track project.slug) {
+        <div
+          class="portfolio-card-item"
+          animate.enter="anim-fade-up-in"
+          animate.leave="anim-fade-down-out"
+        >
+          <app-project-card
+            [project]="project"
+            [showQuickView]="true"
+            (quickView)="openProjectLightbox($event)"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Custom Proposal</span>
+        <h2 class="section-heading">See a Style That Matches Your Apartment?</h2>
+        <p>
+          Tell us which project inspired you and receive an itemized scope breakdown tailored to
+          your Mumbai carpet area.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn btn--primary">
+          <span>Book Consultation</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-lightbox-modal
+  [images]="lightboxImages()"
+  [isOpen]="lightboxOpen()"
+  [initialIndex]="lightboxIndex()"
+  (closed)="closeLightbox()"
+/>

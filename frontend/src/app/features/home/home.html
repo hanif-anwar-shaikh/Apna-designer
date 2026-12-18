@@ -1,0 +1,339 @@
+<!-- 1. HERO SLIDER -->
+<section
+  class="hero"
+  aria-label="Featured Mumbai Interior Projects"
+  (mouseenter)="setHeroPaused(true)"
+  (mouseleave)="setHeroPaused(false)"
+  (focusin)="setHeroPaused(true)"
+  (focusout)="setHeroPaused(false)"
+  (touchstart)="onHeroTouchStart($event)"
+  (touchend)="onHeroTouchEnd($event)"
+>
+  <div #heroParallaxLayer class="hero-slides">
+    @for (slide of heroSlides; track slide.id; let i = $index) {
+      <div
+        class="hero-slide"
+        [class.is-active]="activeSlideIndex() === i"
+        [attr.aria-hidden]="activeSlideIndex() !== i"
+      >
+        @if (i === 0) {
+          <img
+            [ngSrc]="slide.image.src"
+            [width]="slide.image.width"
+            [height]="slide.image.height"
+            [alt]="slide.image.alt"
+            sizes="100vw"
+            priority
+            class="hero-img"
+          />
+        } @else {
+          <img
+            [ngSrc]="slide.image.src"
+            [width]="slide.image.width"
+            [height]="slide.image.height"
+            [alt]="slide.image.alt"
+            sizes="100vw"
+            loading="lazy"
+            class="hero-img"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">{{ activeSlide().eyebrow }}</span>
+      <h1 class="hero-title">{{ activeSlide().title }}</h1>
+      <p class="hero-subtitle">{{ activeSlide().subtitle }}</p>
+
+      <div class="hero-actions">
+        <a [routerLink]="['/portfolio', activeSlide().projectSlug]" class="btn btn--primary">
+          <span>{{ activeSlide().ctaLabel }}</span>
+          <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+        </a>
+        <a routerLink="/contact" class="btn btn--ghost-light">
+          <span>Book Free Consultation</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-controls">
+      <div class="hero-dots" role="tablist" aria-label="Choose hero slide">
+        @for (slide of heroSlides; track slide.id; let i = $index) {
+          <button
+            type="button"
+            class="hero-dot"
+            [class.is-active]="activeSlideIndex() === i"
+            role="tab"
+            [attr.aria-selected]="activeSlideIndex() === i"
+            [attr.aria-label]="'Show slide ' + (i + 1) + ': ' + slide.title"
+            (click)="goToSlide(i)"
+          ></button>
+        }
+      </div>
+
+      <div class="hero-arrows">
+        <button type="button" class="hero-arrow" aria-label="Previous slide" (click)="prevSlide()">
+          <svg lucideChevronLeft class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="hero-arrow" aria-label="Next slide" (click)="nextSlide()">
+          <svg lucideChevronRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SERVICES PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Design Disciplines</span>
+        <h2 class="section-heading">Tailored Interiors for Modern Mumbai Living</h2>
+      </div>
+      <a routerLink="/services" class="btn btn--secondary">
+        <span>Explore All Services</span>
+        <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+      </a>
+    </div>
+
+    <div class="grid-cards grid-cards--4">
+      @for (service of photoServices; track service.slug; let i = $index) {
+        <article class="surface-card service-preview-card" appRevealOnScroll [revealDelay]="i * 0.06">
+          @if (service.image; as img) {
+            <div class="service-media">
+              <img
+                [ngSrc]="img.src"
+                [width]="img.width"
+                [height]="img.height"
+                [alt]="img.alt"
+                sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw"
+                loading="lazy"
+                class="service-img"
+              />
+              <span class="service-timeline">{{ service.startingTimeline }}</span>
+            </div>
+          }
+          <div class="service-body">
+            <div class="service-title-row">
+              <span class="service-icon-badge" aria-hidden="true">
+                @switch (getServiceIconKind(service)) {
+                  @case ('home') { <svg lucideHome class="ui-icon"></svg> }
+                  @case ('kitchen') { <svg lucideCookingPot class="ui-icon"></svg> }
+                  @case ('bedroom') { <svg lucideBedDouble class="ui-icon"></svg> }
+                  @case ('living') { <svg lucideSofa class="ui-icon"></svg> }
+                }
+              </span>
+              <h3>{{ service.shortLabel }}</h3>
+            </div>
+            <p>{{ service.tagline }}</p>
+            <a [routerLink]="['/services']" [fragment]="service.slug" class="inline-link">
+              <span>View Scope</span>
+              <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="commercial-strip" appRevealOnScroll>
+      <div class="commercial-strip-copy">
+        <span class="strip-label">Also Executing Across Mumbai</span>
+        <div class="strip-badges">
+          @for (item of nonPhotoServices; track item.slug) {
+            <a [routerLink]="['/services']" [fragment]="item.slug" class="strip-pill">
+              @if (item.iconName === 'building') {
+                <svg lucideBuilding2 class="ui-icon" aria-hidden="true"></svg>
+              } @else {
+                <svg lucideBriefcaseBusiness class="ui-icon" aria-hidden="true"></svg>
+              }
+              <span>{{ item.title }}</span>
+            </a>
+          }
+        </div>
+      </div>
+      <a [routerLink]="['/services']" class="inline-link">
+        <span>See Commercial Specs</span>
+        <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURED PROJECTS -->
+<section class="section section--limestone">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Selected Works</span>
+        <h2 class="section-heading">Featured Mumbai Residences</h2>
+        <p class="section-lead">
+          Each project pairs custom carpentry and marine-grade finishes with atmospheric lighting
+          calibrated for Mumbai high-rise apartments.
+        </p>
+      </div>
+      <a routerLink="/portfolio" class="btn btn--primary">
+        <span>Full Portfolio (7 Projects)</span>
+        <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+      </a>
+    </div>
+
+    <div class="grid-cards grid-cards--2">
+      @for (project of featuredProjects; track project.slug; let i = $index) {
+        <div appRevealOnScroll [revealDelay]="i * 0.06">
+          <app-project-card [project]="project" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 4. BEFORE / AFTER LIGHTING COMPARISON SLIDER -->
+<section class="section">
+  <div class="container comparison-layout">
+    <div class="comparison-copy" appRevealOnScroll>
+      <span class="eyebrow">Interactive Preview</span>
+      <h2 class="section-heading">{{ comparison.title }}</h2>
+      <p class="comparison-subtitle">{{ comparison.subtitle }}</p>
+      <p class="section-lead">{{ comparison.note }}</p>
+      <div class="comparison-actions">
+        <a routerLink="/portfolio/bandra-stone-brass-study-bedroom" class="btn btn--primary">
+          <span>Inspect Bandra Study Suite</span>
+          <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+        </a>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="openConsultationChat('Bedroom Design')"
+        >
+          <span>Request 3D Mood Views</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="comparison-widget" appRevealOnScroll>
+      <app-before-after-slider
+        [beforeImage]="comparison.beforeImage"
+        [afterImage]="comparison.afterImage"
+        [beforeLabel]="comparison.beforeLabel"
+        [afterLabel]="comparison.afterLabel"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 5. ANIMATED COUNTERS -->
+<section class="section section--obsidian stats-band" aria-label="Studio Milestones">
+  <div class="container">
+    <div class="grid-cards grid-cards--4">
+      @for (stat of site.stats; track stat.label; let i = $index) {
+        <div #statCardEl class="stat-card" appRevealOnScroll [revealDelay]="i * 0.06">
+          <span #counterEl class="stat-value">{{ stat.value }}{{ stat.suffix }}</span>
+          <h3 class="stat-label">{{ stat.label }}</h3>
+          <p class="stat-detail">{{ stat.detail }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROCESS TIMELINE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Turnkey Workflow</span>
+        <h2 class="section-heading">From Site Audit to Move-In Handover</h2>
+        <p class="section-lead">
+          Four disciplined stages keep Mumbai society permissions, material procurement, and site
+          supervision predictable.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-cards grid-cards--4">
+      @for (step of site.processSteps; track step.stepNumber; let i = $index) {
+        <article class="surface-card process-card" appRevealOnScroll [revealDelay]="i * 0.08">
+          <div class="process-top">
+            <span class="process-num">{{ step.stepNumber }}</span>
+            <span class="process-icon" aria-hidden="true">
+              @switch (i) {
+                @case (0) { <svg lucideCompass class="ui-icon"></svg> }
+                @case (1) { <svg lucideLayers class="ui-icon"></svg> }
+                @case (2) { <svg lucideRuler class="ui-icon"></svg> }
+                @default { <svg lucideAward class="ui-icon"></svg> }
+              }
+            </span>
+          </div>
+          <span class="process-time">{{ step.timeline }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.summary }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 7. TESTIMONIALS -->
+<section class="section section--limestone">
+  <div class="container">
+    <div class="section-header" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Client Stories</span>
+        <h2 class="section-heading">Trusted by Homeowners Across Mumbai</h2>
+      </div>
+    </div>
+
+    <div class="grid-cards grid-cards--3">
+      @for (item of site.testimonials; track item.clientName; let i = $index) {
+        <blockquote class="surface-card testimonial-card" appRevealOnScroll [revealDelay]="i * 0.07">
+          <div class="testimonial-top">
+            <svg lucideQuote class="ui-icon quote-mark" aria-hidden="true"></svg>
+            <div class="stars" [attr.aria-label]="item.rating + ' out of 5 stars'">
+              @for (s of getStarRange(item.rating); track s) {
+                <svg lucideStar class="ui-icon star-icon" aria-hidden="true"></svg>
+              }
+            </div>
+          </div>
+          <p class="testimonial-quote">"{{ item.quote }}"</p>
+          <footer class="testimonial-meta">
+            <strong>{{ item.clientName }}</strong>
+            <span>{{ item.neighborhood }}</span>
+            <small>{{ item.projectScope }}</small>
+          </footer>
+        </blockquote>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 8. CALL TO ACTION -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-banner" appRevealOnScroll>
+      <div class="cta-copy">
+        <span class="eyebrow">Start Your Space</span>
+        <h2 class="section-heading">Planning a Home or Kitchen Renovation in Mumbai?</h2>
+        <p>
+          Share your floor plan or property details for a structured scope &amp; budget walkthrough
+          with {{ site.companyName }}.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn btn--primary">
+          <span>Get Project Estimate</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+        <button type="button" class="btn btn--whatsapp" (click)="openConsultationChat()">
+          <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+          <span>WhatsApp Studio</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

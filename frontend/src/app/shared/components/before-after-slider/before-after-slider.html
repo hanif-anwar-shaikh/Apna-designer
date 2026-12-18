@@ -1,0 +1,51 @@
+<div
+  #sliderBox
+  class="ba-slider"
+  [style.--split.%]="position()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+>
+  <img
+    [ngSrc]="afterImage().src"
+    [width]="afterImage().width"
+    [height]="afterImage().height"
+    [alt]="afterImage().alt"
+    sizes="(max-width: 767px) 100vw, 88vw"
+    loading="lazy"
+    class="ba-img"
+    draggable="false"
+  />
+
+  <div class="ba-before-layer">
+    <img
+      [ngSrc]="beforeImage().src"
+      [width]="beforeImage().width"
+      [height]="beforeImage().height"
+      [alt]="beforeImage().alt"
+      sizes="(max-width: 767px) 100vw, 88vw"
+      loading="lazy"
+      class="ba-img"
+      draggable="false"
+    />
+  </div>
+
+  <span class="ba-badge ba-badge--before">{{ beforeLabel() }}</span>
+  <span class="ba-badge ba-badge--after">{{ afterLabel() }}</span>
+
+  <div class="ba-divider" aria-hidden="true"></div>
+
+  <button
+    type="button"
+    class="ba-handle"
+    role="slider"
+    aria-label="Compare before and after interior lighting"
+    aria-valuemin="5"
+    aria-valuemax="95"
+    [attr.aria-valuenow]="position()"
+    (keydown)="onHandleKeyDown($event)"
+  >
+    <svg lucideMoveHorizontal class="ui-icon" aria-hidden="true"></svg>
+  </button>
+</div>

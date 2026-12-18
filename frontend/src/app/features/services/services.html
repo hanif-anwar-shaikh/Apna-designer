@@ -1,0 +1,147 @@
+<section class="services-hero">
+  <div class="container" appRevealOnScroll>
+    <span class="eyebrow">Design &amp; Turnkey Capabilities</span>
+    <h1 class="section-heading">Six Specialized Interior Disciplines Across Mumbai</h1>
+    <p class="section-lead">
+      Whether crafting a compact Bandra kitchen or an entire sea-facing apartment, every service
+      includes 2D working drawings, photorealistic 3D views, and supervised handover.
+    </p>
+
+    <nav class="service-jump-nav" aria-label="Jump to service">
+      @for (service of services; track service.slug) {
+        <a [routerLink]="['/services']" [fragment]="service.slug" class="jump-pill">
+          {{ service.shortLabel }}
+        </a>
+      }
+    </nav>
+  </div>
+</section>
+
+<section class="section section--limestone">
+  <div class="container services-stack">
+    @for (service of services; track service.slug; let i = $index) {
+      <article
+        [id]="service.slug"
+        class="service-detail-card"
+        [class.service-detail-card--reverse]="i % 2 === 1"
+        appRevealOnScroll
+      >
+        <div class="service-visual">
+          @if (service.hasPhoto && service.image; as img) {
+            <img
+              [ngSrc]="img.src"
+              [width]="img.width"
+              [height]="img.height"
+              [alt]="img.alt"
+              sizes="(max-width: 959px) 100vw, 46vw"
+              loading="lazy"
+              class="service-photo"
+            />
+          } @else {
+            <div class="blueprint-plate">
+              <div class="blueprint-icon" aria-hidden="true">
+                @if (service.iconName === 'building') {
+                  <svg lucideBuilding2 class="ui-icon"></svg>
+                } @else {
+                  <svg lucideBriefcaseBusiness class="ui-icon"></svg>
+                }
+              </div>
+              <span class="blueprint-badge">Studio Architecture Spec</span>
+              <h3>{{ service.shortLabel }} Execution</h3>
+              <p>{{ service.photoMissingNote }}</p>
+              <span class="blueprint-meta">
+                <svg lucideRuler class="ui-icon" aria-hidden="true"></svg>
+                Custom CAD, Acoustic &amp; MEP Planning
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="service-info">
+          <div class="service-meta-row">
+            <span class="service-badge">
+              @switch (service.iconName) {
+                @case ('home') { <svg lucideHome class="ui-icon" aria-hidden="true"></svg> }
+                @case ('kitchen') { <svg lucideCookingPot class="ui-icon" aria-hidden="true"></svg> }
+                @case ('bedroom') { <svg lucideBedDouble class="ui-icon" aria-hidden="true"></svg> }
+                @case ('living') { <svg lucideSofa class="ui-icon" aria-hidden="true"></svg> }
+                @case ('building') { <svg lucideBuilding2 class="ui-icon" aria-hidden="true"></svg> }
+                @case ('office') { <svg lucideBriefcaseBusiness class="ui-icon" aria-hidden="true"></svg> }
+              }
+              <span>{{ service.shortLabel }}</span>
+            </span>
+            <span class="timeline-chip">
+              <svg lucideClock class="ui-icon" aria-hidden="true"></svg>
+              <span>{{ service.startingTimeline }}</span>
+            </span>
+          </div>
+
+          <h2>{{ service.title }}</h2>
+          <p class="service-tagline">{{ service.tagline }}</p>
+          <p class="service-desc">{{ service.description }}</p>
+
+          <ul class="deliverables-list">
+            @for (item of service.deliverables; track item) {
+              <li>
+                <svg lucideCheck class="ui-icon" aria-hidden="true"></svg>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="service-actions">
+            <a
+              [routerLink]="['/contact']"
+              [queryParams]="{ service: getContactServiceValue(service.slug) }"
+              class="btn btn--primary"
+            >
+              <span>Request Estimate</span>
+              <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn--whatsapp"
+              (click)="openServiceChat(service.slug)"
+            >
+              <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+              <span>WhatsApp Quote</span>
+            </button>
+
+            @if (service.portfolioFilter) {
+              <a
+                [routerLink]="['/portfolio']"
+                [queryParams]="{ category: service.portfolioFilter }"
+                class="btn btn--secondary"
+              >
+                <span>View Projects</span>
+                <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+              </a>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner" appRevealOnScroll>
+      <div>
+        <span class="eyebrow">Turnkey Clarity</span>
+        <h2 class="section-heading">Not Sure Which Scope Fits Your Floor Plan?</h2>
+        <p>
+          Share your carpet area and handover month—we'll recommend the ideal layout and phased
+          budget for your Mumbai property.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/contact" class="btn btn--primary">
+          <span>Book Site Audit</span>
+          <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

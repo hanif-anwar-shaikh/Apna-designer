@@ -1,0 +1,27 @@
+<section class="not-found-section">
+  <div class="container not-found-card" animate.enter="anim-fade-up-in">
+    <div class="nf-icon" aria-hidden="true">
+      <svg lucideCompass class="ui-icon"></svg>
+    </div>
+    <span class="nf-code">404</span>
+    <span class="eyebrow">Room Off the Floor Plan</span>
+    <h1 class="section-heading">This Space Does Not Exist</h1>
+    <p class="section-lead">
+      The link may be outdated or misspelled. Explore our Mumbai portfolio, interior disciplines,
+      or book a consultation below.
+    </p>
+
+    <div class="nf-actions">
+      <a routerLink="/" class="btn btn--primary">
+        <span>Back to Home</span>
+        <svg lucideArrowRight class="ui-icon ui-icon--nudge" aria-hidden="true"></svg>
+      </a>
+      <a routerLink="/portfolio" class="btn btn--secondary">Explore Portfolio</a>
+      <a routerLink="/services" class="btn btn--secondary">View Services</a>
+      <button type="button" class="btn btn--whatsapp" (click)="openChat()">
+        <fa-icon [icon]="faWhatsapp" class="ui-icon ui-icon--lift" />
+        <span>WhatsApp Desk</span>
+      </button>
+    </div>
+  </div>
+</section>

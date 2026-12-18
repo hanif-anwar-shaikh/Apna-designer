@@ -1,0 +1,101 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo-row" routerLink="/">
+        <span class="footer-logo-frame">
+          <img
+            [ngSrc]="site.logo.src"
+            [width]="52"
+            [height]="52"
+            [alt]="site.logo.alt"
+            loading="lazy"
+            class="footer-logo"
+          />
+        </span>
+        <div>
+          <span class="footer-title">{{ site.companyName }}</span>
+          <span class="footer-subtitle">{{ site.tagline }}</span>
+        </div>
+      </a>
+
+      <p class="footer-bio">
+        Architectural residential interiors, modular kitchens, and turnkey execution tailored for
+        Mumbai apartments and penthouses—backed by 3D lighting clarity before site execution.
+      </p>
+
+      <div class="social-row" aria-label="Social channels">
+        @for (social of site.socialProfiles; track social.platform) {
+          <a
+            class="social-pill"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+          >
+            <fa-icon [icon]="getSocialIcon(social.platform)" class="ui-icon ui-icon--lift" />
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Studio</h2>
+      <ul class="footer-links">
+        @for (item of site.navLinks; track item.path) {
+          <li>
+            <a [routerLink]="item.path" class="footer-link">
+              <span>{{ item.label }}</span>
+              <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Services</h2>
+      <ul class="footer-links">
+        @for (service of services; track service.slug) {
+          <li>
+            <a [routerLink]="['/services']" [fragment]="service.slug" class="footer-link">
+              <span>{{ service.shortLabel }}</span>
+              <svg lucideArrowUpRight class="ui-icon ui-icon--tilt" aria-hidden="true"></svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Mumbai Studio</h2>
+      <ul class="contact-list">
+        <li>
+          <svg lucideMapPin class="ui-icon" aria-hidden="true"></svg>
+          <span>{{ site.studioAddress.line1 }}, {{ site.studioAddress.line2 }}</span>
+        </li>
+        <li>
+          <svg lucidePhone class="ui-icon" aria-hidden="true"></svg>
+          <a [href]="'tel:+' + site.whatsappDigits">{{ site.whatsappDisplay }}</a>
+        </li>
+        <li>
+          <svg lucideMail class="ui-icon" aria-hidden="true"></svg>
+          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+        </li>
+        <li>
+          <svg lucideClock class="ui-icon" aria-hidden="true"></svg>
+          <span>{{ site.businessHours[0].days }}: {{ site.businessHours[0].hours }}</span>
+        </li>
+      </ul>
+
+      <button type="button" class="btn btn--whatsapp footer-cta" (click)="openWhatsAppDrawer()">
+        <fa-icon [icon]="getSocialIcon('whatsapp')" class="ui-icon ui-icon--lift" />
+        <span>Start Project Chat</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ currentYear }} {{ site.companyName }} ({{ site.city }}). All rights reserved.</p>
+    <p class="footer-note">Designed for luxury urban living across Mumbai.</p>
+  </div>
+</footer>
